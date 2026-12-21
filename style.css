@@ -1054,19 +1054,6 @@ button {
   30% { opacity: 1; }
   100% { opacity: 0; transform: translate(calc(-50% + var(--dx) * 3), calc(-50% + var(--dy) * 3)) scale(1); }
 }
-.end-keys .reset-keys {
-  display: block;
-  margin: 8px auto 0;
-  padding: 6px 10px;
-  border: 0;
-  background: none;
-  color: rgba(255, 240, 200, 0.75);
-  font: inherit;
-  font-size: 13px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
 .end-keys .end-ask {
   margin: 0 0 6px;
   font-size: 1.15em;

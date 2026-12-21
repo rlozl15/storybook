@@ -36,6 +36,12 @@
   let found = new Set();
   let hunting = false;
   try {
+    // 주소 끝에 ?reset 을 붙여 열면 모은 기록을 지우고 처음부터 시작해요(테스트용).
+    if (new URLSearchParams(location.search).has("reset")) {
+      localStorage.removeItem(STORE_KEY);
+      localStorage.removeItem(HUNT_KEY);
+      history.replaceState(null, "", location.pathname + location.hash);
+    }
     const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
     if (Array.isArray(saved)) saved.forEach((p) => SPOTS[p] && found.add(p));
     hunting = localStorage.getItem(HUNT_KEY) === "1";
@@ -188,16 +194,6 @@
     showToast("여섯 문 장면에 숨은 그림을 찾아 눌러 보세요.\n첫 번째 문에서 반짝이는 곳부터요!", 5200);
   }
 
-  // 다시 처음부터 숨은그림찾기를 할 수 있게 모은 기록을 지워요.
-  function resetKeys() {
-    found = new Set();
-    hunting = false;
-    save();
-    updateCount();
-    onEnd();
-    showToast("열쇠 조각을 다시 숨겼어요.\n처음부터 다시 읽어 보세요!");
-  }
-
   // 끝 화면: 열쇠를 다 모았으면 황금 열쇠를, 아니면 "찾았나요?"를 보여줘요.
   function onEnd() {
     toast.hidden = true;
@@ -206,10 +202,8 @@
       endKeys.innerHTML =
         `<div class="golden-key">${keySvg()}</div>` +
         "<p>여섯 조각을 모두 모아 행운의 황금 열쇠가 완성됐어요!</p>" +
-        '<button class="btn-open small golden-btn" type="button" id="goldenBtn">✨ 황금 행운 카드 열기</button>' +
-        '<button class="reset-keys" type="button" id="resetKeys">열쇠 다시 숨기기</button>';
+        '<button class="btn-open small golden-btn" type="button" id="goldenBtn">✨ 황금 행운 카드 열기</button>';
       $("goldenBtn").addEventListener("click", () => window.Cards?.openGolden());
-      $("resetKeys").addEventListener("click", resetKeys);
       return;
     }
     const slots = Array.from({ length: TOTAL }, (_, i) =>
