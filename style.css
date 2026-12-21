@@ -441,7 +441,7 @@ button {
 }
 
 /* 세로 휴대폰: 책을 화면 너비에 맞추고 버튼은 아래로 */
-@media (max-width: 700px) {
+@media (max-width: 700px) and (orientation: portrait) {
   /* 책·버튼·썸네일을 한 덩어리로 모아 가운데에 두고, 제목 줄만 위에 고정해요 */
   .reader {
     grid-template-rows: auto auto;
@@ -519,7 +519,7 @@ button {
 }
 
 /* 가로로 눕힌 휴대폰: 썸네일을 숨기고 책을 최대한 크게 */
-@media (max-height: 500px) and (min-width: 701px) {
+@media (max-height: 500px) and (orientation: landscape) {
   :root {
     --book-w: min(100vw - 150px, calc((100dvh - 70px) * 1.43));
   }
