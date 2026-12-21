@@ -27,6 +27,7 @@
 
   <!-- 표지 -->
   <section class="cover" id="cover">
+    <div class="corner-btns"><button class="icon-btn music-btn" type="button" aria-label="배경음악 켜기" aria-pressed="false"><span class="mi-on" aria-hidden="true">♫</span><span class="mi-off" aria-hidden="true">♪</span></button></div>
     <div class="cover-card">
       <p class="cover-kicker">✦ 새해를 여는 동화 ✦</p>
       <h1 class="cover-title">이상한 나라의<br /><span>여섯 가지 행운</span></h1>
@@ -34,6 +35,7 @@
       <button class="btn-open" id="openBook" type="button">
         <span>책 펼치기</span>
       </button>
+      <button class="btn-ghost" id="openCards" type="button">✦ 나만의 행운 카드 뽑기</button>
       <p class="cover-hint">← → 키, 화면 넘기기, 또는 좌우를 눌러 페이지를 넘겨요</p>
     </div>
   </section>
@@ -41,9 +43,14 @@
   <!-- 책 -->
   <main class="reader" id="reader" hidden>
     <header class="topbar">
-      <button class="icon-btn" id="homeBtn" type="button" aria-label="표지로">⌂</button>
+      <div class="btn-group">
+        <button class="icon-btn" id="homeBtn" type="button" aria-label="표지로">⌂</button>
+        <button class="icon-btn music-btn" type="button" aria-label="배경음악 켜기" aria-pressed="false"><span class="mi-on" aria-hidden="true">♫</span><span class="mi-off" aria-hidden="true">♪</span></button>
+      </div>
       <p class="chapter" id="chapter" aria-live="polite"></p>
-      <button class="icon-btn" id="fullBtn" type="button" aria-label="전체 화면">⛶</button>
+      <div class="btn-group end">
+        <button class="icon-btn" id="fullBtn" type="button" aria-label="전체 화면">⛶</button>
+      </div>
     </header>
 
     <div class="stage" id="stage">
@@ -69,7 +76,10 @@
     <div class="the-end" id="theEnd" hidden>
       <p class="end-title">끝</p>
       <p class="end-msg">올해, 당신의 이상한 나라에는<br />여섯 가지 행운이 기다리고 있습니다.</p>
-      <button class="btn-open small" id="restartBtn" type="button">처음부터 다시 보기</button>
+      <div class="end-actions">
+        <button class="btn-open small" id="endCards" type="button">✦ 나만의 행운 카드 뽑기</button>
+        <button class="btn-ghost light" id="restartBtn" type="button">처음부터 다시 보기</button>
+      </div>
     </div>
     <div class="tip" id="fullTip" role="dialog" aria-label="아이폰에서 전체 화면으로 보기" hidden>
       <div class="tip-card">
@@ -85,6 +95,46 @@
     </div>
   </main>
 
+  <!-- 행운 카드 뽑기 -->
+  <section class="cards" id="cards" hidden>
+    <header class="topbar">
+      <div class="btn-group">
+        <button class="icon-btn" id="cardsHome" type="button" aria-label="표지로">⌂</button>
+        <button class="icon-btn music-btn" type="button" aria-label="배경음악 켜기" aria-pressed="false"><span class="mi-on" aria-hidden="true">♫</span><span class="mi-off" aria-hidden="true">♪</span></button>
+      </div>
+      <p class="chapter">나만의 행운 카드 뽑기</p>
+      <div class="btn-group end"></div>
+    </header>
+
+    <div class="cards-body">
+      <div class="pick" id="pick">
+        <p class="pick-lead">마음이 끌리는 문을 하나 골라 열어 보세요. <br />그 문 너머에 올해 당신의 행운이 기다리고 있어요.</p>
+        <div class="doors" id="doors"></div>
+      </div>
+
+      <div class="result" id="result" hidden>
+        <figure class="luck-card" id="luckCard">
+          <div class="luck-art"><img id="luckImg" alt="" /></div>
+          <figcaption class="luck-text">
+            <p class="luck-door" id="luckDoor"></p>
+            <h2 class="luck-name" id="luckName"></h2>
+            <p class="luck-quote" id="luckQuote"></p>
+            <p class="luck-keyword" id="luckKeyword"></p>
+          </figcaption>
+        </figure>
+        <div class="luck-actions">
+          <button class="btn-open small" id="saveCard" type="button">이미지로 저장</button>
+          <button class="btn-ghost light" id="shareCard" type="button">공유하기</button>
+          <button class="btn-ghost light" id="againCard" type="button">다시 뽑기</button>
+          <button class="btn-ghost light" id="cardsToBook" type="button">동화책 보기</button>
+        </div>
+        <p class="luck-status" id="luckStatus" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <script src="music.js"></script>
   <script src="script.js"></script>
+  <script src="cards.js"></script>
 </body>
 </html>

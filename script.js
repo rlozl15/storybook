@@ -176,7 +176,7 @@ document.addEventListener("keydown", (e) => {
   // 버튼에 포커스가 있으면 Space/Enter 는 그 버튼을 누르는 기본 동작에 맡겨요.
   if ((e.key === " " || e.key === "Enter") && t.closest?.("button, a[href]")) return;
   if (reader.hidden) {
-    if (e.key === "Enter" || e.key === " ") openBook();
+    if (!cover.hidden && (e.key === "Enter" || e.key === " ")) openBook();
     return;
   }
   if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
@@ -218,6 +218,8 @@ book.addEventListener("touchend", (e) => {
 });
 
 function openBook() {
+  Music.startIfWanted();
+  $("cards").hidden = true;
   cover.classList.add("leaving");
   setTimeout(() => {
     cover.hidden = true;
@@ -232,15 +234,31 @@ $("restartBtn").addEventListener("click", () => {
   theEnd.hidden = true;
   goTo(0);
 });
-$("homeBtn").addEventListener("click", () => {
+function showCover() {
   reader.hidden = true;
   theEnd.hidden = true;
+  $("cards").hidden = true;
   cover.hidden = false;
   cover.classList.remove("leaving");
   try {
     history.replaceState(null, "", location.pathname + location.search);
   } catch (_) {}
+}
+$("homeBtn").addEventListener("click", showCover);
+
+// 배경음악 켜기/끄기 버튼 (화면마다 하나씩 있고, 상태는 함께 바뀌어요)
+const musicBtns = document.querySelectorAll(".music-btn");
+musicBtns.forEach((b) => b.addEventListener("click", () => Music.toggle()));
+Music.onChange((on) => {
+  musicBtns.forEach((b) => {
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", on ? "배경음악 끄기" : "배경음악 켜기");
+  });
 });
+
+// 다른 파일(cards.js)에서 쓰는 화면 이동
+window.Story = { showCover, openBook, showReader: () => openBook() };
 // 전체 화면: 안드로이드·PC·아이패드는 브라우저 기능으로, 아이폰은 Safari가 막고 있어서
 // "홈 화면에 추가"로 앱처럼 열도록 안내해요.
 const root = document.documentElement;

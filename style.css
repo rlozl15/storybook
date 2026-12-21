@@ -448,7 +448,7 @@ button {
     align-content: center;
     padding-top: 60px;
   }
-  .topbar {
+  .reader .topbar {
     position: absolute;
     top: 0;
     left: 0;
@@ -620,4 +620,340 @@ button {
   margin: 0 0 16px;
   padding-left: 1.4em;
   text-align: left;
+}
+
+/* ---------- 버튼 묶음 · 배경음악 버튼 ---------- */
+.btn-group {
+  display: flex;
+  gap: 8px;
+  flex: none;
+  min-width: 88px;
+}
+.btn-group.end {
+  justify-content: flex-end;
+}
+.corner-btns {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 5;
+}
+.music-btn .mi-on,
+.music-btn.on .mi-off {
+  display: none;
+}
+.music-btn.on .mi-on {
+  display: inline;
+}
+.music-btn {
+  position: relative;
+}
+.music-btn .mi-off {
+  opacity: 0.6;
+}
+/* 꺼진 상태: 음표 위에 사선 */
+.music-btn:not(.on)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.8;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+.music-btn.on {
+  background: rgba(243, 207, 122, 0.22);
+  border-color: rgba(243, 207, 122, 0.6);
+  color: var(--gold);
+  animation: pulse 2.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(243, 207, 122, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(243, 207, 122, 0); }
+}
+
+.btn-ghost {
+  display: block;
+  margin: 14px auto 0;
+  border: 1.5px solid rgba(63, 95, 168, 0.45);
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #3f5fa8;
+  background: rgba(255, 255, 255, 0.55);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+  background: #fff;
+  transform: translateY(-1px);
+}
+.btn-ghost.light {
+  margin: 0;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+}
+.btn-ghost.light:hover,
+.btn-ghost.light:focus-visible {
+  background: rgba(255, 255, 255, 0.2);
+}
+.end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* ---------- 행운 카드 뽑기 ---------- */
+.cards {
+  position: relative;
+  z-index: 1;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  animation: fadeIn 0.5s ease;
+}
+.cards .topbar {
+  flex: none;
+}
+.cards-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  padding: 8px 16px max(20px, env(safe-area-inset-bottom));
+}
+.pick,
+.result {
+  margin: auto;
+  width: 100%;
+  text-align: center;
+}
+.pick-lead {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.7;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.doors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 4vw, 34px);
+  width: min(560px, 100%);
+  margin: 0 auto;
+}
+.door {
+  position: relative;
+  aspect-ratio: 3 / 4.4;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  perspective: 600px;
+  animation: doorIn 0.6s ease both;
+}
+@keyframes doorIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+/* 문틀과 문 너머의 빛 */
+.door-light {
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 8px 8px / 34% 34% 8px 8px;
+  background: radial-gradient(ellipse at 50% 60%, #fff7d6 0%, #ffd982 45%, #f0a94a 100%);
+  box-shadow: inset 0 0 0 5px rgba(80, 52, 30, 0.85), 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+.door-leaf {
+  position: absolute;
+  inset: 5px;
+  border-radius: 50% 50% 5px 5px / 34% 34% 5px 5px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 25%),
+    linear-gradient(160deg, color-mix(in srgb, var(--tint) 80%, #fff), var(--tint) 55%, color-mix(in srgb, var(--tint) 70%, #000));
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.18);
+  transform-origin: left center;
+  transition: transform 1s cubic-bezier(0.5, 0, 0.3, 1), filter 0.2s;
+  display: grid;
+  place-items: center;
+}
+.door-star {
+  color: var(--gold);
+  font-size: clamp(16px, 4vw, 24px);
+  text-shadow: 0 0 10px rgba(243, 207, 122, 0.9);
+  animation: twinkle 3s ease-in-out infinite;
+  opacity: 1;
+}
+.door-knob {
+  position: absolute;
+  right: 14%;
+  top: 56%;
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff4c2, #c99a2e 60%, #7a5a14);
+}
+.door:hover .door-leaf,
+.door:focus-visible .door-leaf {
+  transform: rotateY(-14deg);
+  filter: brightness(1.08);
+}
+.door:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+.door.open .door-leaf {
+  transform: rotateY(-105deg);
+}
+.door.open .door-light {
+  box-shadow: inset 0 0 0 5px rgba(80, 52, 30, 0.85), 0 0 50px 12px rgba(255, 217, 130, 0.75);
+}
+.doors.choosing .door:not(.open) {
+  opacity: 0.35;
+  transform: scale(0.96);
+  transition: opacity 0.5s, transform 0.5s;
+  pointer-events: none;
+}
+
+/* 뽑은 카드 */
+.luck-card {
+  --accent: #3f5fa8;
+  margin: 0 auto 20px;
+  width: min(360px, 100%);
+  border-radius: 22px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 0 0 4px var(--accent), 0 24px 50px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  animation: cardIn 0.9s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: perspective(900px) rotateY(90deg) scale(0.8); }
+  to { opacity: 1; transform: none; }
+}
+.luck-art {
+  aspect-ratio: 1 / 0.9;
+  overflow: hidden;
+}
+.luck-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+  display: block;
+}
+.luck-text {
+  padding: 16px 20px 20px;
+}
+.luck-door {
+  margin: 0;
+  font-size: 13px;
+  color: #b07a2a;
+  letter-spacing: 0.1em;
+}
+.luck-name {
+  margin: 4px 0 8px;
+  font-size: 26px;
+  color: var(--accent);
+}
+.luck-quote {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+.luck-keyword {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: #fff;
+  background: var(--accent);
+}
+.luck-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.luck-status {
+  min-height: 1.4em;
+  margin: 12px 0 0;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* 가로로 눕힌 휴대폰: 문은 한 줄로, 카드는 그림과 글을 나란히 */
+@media (max-height: 500px) and (orientation: landscape) {
+  .pick-lead {
+    margin-bottom: 14px;
+    font-size: 14px;
+  }
+  .pick-lead br {
+    display: none;
+  }
+  .doors {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    width: min(720px, 100%, calc((100dvh - 150px) / 1.47 * 6 + 100px));
+    gap: 14px;
+  }
+  .result {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    justify-content: center;
+    text-align: left;
+  }
+  .luck-card {
+    display: flex;
+    width: min(500px, 62vw);
+    margin: 0;
+  }
+  .luck-art {
+    width: 42%;
+    aspect-ratio: auto;
+    flex: none;
+  }
+  .luck-text {
+    padding: 14px 18px;
+  }
+  .luck-name {
+    font-size: 21px;
+  }
+  .luck-quote {
+    font-size: 14px;
+  }
+  .luck-actions {
+    flex-direction: column;
+    width: 150px;
+  }
+  .luck-actions button {
+    width: 100%;
+  }
+  .luck-status {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door,
+  .luck-card,
+  .music-btn.on,
+  .door-star {
+    animation: none;
+  }
+  .door-leaf {
+    transition: none;
+  }
 }
