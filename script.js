@@ -170,6 +170,11 @@ book.addEventListener("click", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
+  const t = e.target;
+  // 입력칸에서는 단축키를 쓰지 않아요.
+  if (t.closest?.("input, textarea, select, [contenteditable]")) return;
+  // 버튼에 포커스가 있으면 Space/Enter 는 그 버튼을 누르는 기본 동작에 맡겨요.
+  if ((e.key === " " || e.key === "Enter") && t.closest?.("button, a[href]")) return;
   if (reader.hidden) {
     if (e.key === "Enter" || e.key === " ") openBook();
     return;
