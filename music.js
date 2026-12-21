@@ -1,4 +1,4 @@
-// 꿈결 같은 오르골 배경음악.
+// 꿈결 같은 잔잔한 배경음악.
 // 음원 파일 없이 브라우저(Web Audio)에서 직접 연주해서 저작권 걱정이 없어요.
 // 휴대폰은 자동재생을 막기 때문에 사용자가 버튼을 누른 뒤에만 시작해요.
 const Music = (() => {
@@ -21,6 +21,7 @@ const Music = (() => {
   ];
   // 멜로디는 D장조 5음계 위에서만 움직여서 항상 밝게 들려요.
   const PENTA = [62, 64, 66, 69, 71, 74, 76, 78, 81, 83, 86];
+  const MELODY_TOP = 7; // 멜로디는 F#5 까지만 올라가요.
 
   let ctx = null;
   let master = null;
@@ -29,7 +30,7 @@ const Music = (() => {
   let timer = null;
   let nextTime = 0;
   let step = 0; // 8분음표 단위
-  let melodyIdx = 5;
+  let melodyIdx = 4;
   let playing = false;
   const listeners = new Set();
 
@@ -87,19 +88,21 @@ const Music = (() => {
     return true;
   }
 
-  // 오르골 소리: 맑은 기본음 + 살짝 높은 배음, 빠르게 울리고 천천히 사라져요.
+  // 부드러운 건반 소리: 종소리처럼 쨍한 배음은 빼고, 높은 소리는 걸러서 둥글게 들려요.
   function bell(midi, t, vel, length = 2.4) {
     const f = hz(midi);
     const out = ctx.createGain();
     out.gain.setValueAtTime(0, t);
-    out.gain.linearRampToValueAtTime(vel, t + 0.005);
+    out.gain.linearRampToValueAtTime(vel, t + 0.02);
     out.gain.exponentialRampToValueAtTime(0.0008, t + length);
-    out.connect(dry);
+    const soft = ctx.createBiquadFilter();
+    soft.type = "lowpass";
+    soft.frequency.value = 1400;
+    soft.Q.value = 0.3;
+    out.connect(soft).connect(dry);
     const partials = [
       [1, 1],
-      [2.0, 0.22],
-      [3.01, 0.08],
-      [4.2, 0.03],
+      [2.0, 0.12],
     ];
     for (const [mul, amp] of partials) {
       const o = ctx.createOscillator();
@@ -153,31 +156,28 @@ const Music = (() => {
 
     // 펼친 화음(아르페지오): 위로 올라갔다 내려와요.
     const arp = [0, 1, 2, 1, 2, 1];
-    const note = chord[arp[inBar] % chord.length] + 12;
+    const note = chord[arp[inBar] % chord.length];
     bell(note, t, inBar === 0 ? 0.11 : 0.07, 1.8);
 
     // 멜로디: 박마다, 가끔 쉬면서 이웃한 음으로 걸어가요.
     if (inBar % 2 === 0 && Math.random() < 0.78) {
       const move = [-2, -1, -1, 0, 1, 1, 2][Math.floor(Math.random() * 7)];
-      melodyIdx = Math.max(3, Math.min(PENTA.length - 1, melodyIdx + move));
+      melodyIdx = Math.max(3, Math.min(MELODY_TOP, melodyIdx + move));
       // 마디 첫 박에는 화음에 어울리는 음으로 맞춰요.
       if (inBar === 0) {
         const pcs = chord.map((m) => m % 12);
         let best = melodyIdx;
         let bestD = 99;
         PENTA.forEach((m, i) => {
-          if (pcs.includes(m % 12) && Math.abs(i - melodyIdx) < bestD) {
+          if (i <= MELODY_TOP && pcs.includes(m % 12) && Math.abs(i - melodyIdx) < bestD) {
             best = i;
             bestD = Math.abs(i - melodyIdx);
           }
         });
         melodyIdx = best;
       }
-      bell(PENTA[melodyIdx] + 12, t + 0.01, 0.13, 2.6);
+      bell(PENTA[melodyIdx], t + 0.01, 0.14, 2.6);
     }
-
-    // 별빛처럼 반짝이는 아주 높은 음
-    if (Math.random() < 0.05) bell(PENTA[PENTA.length - 1 - Math.floor(Math.random() * 3)] + 24, t + BEAT / 4, 0.035, 1.4);
 
     step++;
   }
