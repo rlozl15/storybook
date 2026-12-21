@@ -1,0 +1,13 @@
+{
+  "name": "이상한 나라의 여섯 가지 행운",
+  "short_name": "여섯 가지 행운",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#1f2a4d",
+  "theme_color": "#1f2a4d",
+  "icons": [
+    { "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
