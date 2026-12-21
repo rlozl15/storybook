@@ -9,6 +9,13 @@
   <meta property="og:title" content="이상한 나라의 여섯 가지 행운" />
   <meta property="og:description" content="올해, 당신의 이상한 나라에는 여섯 가지 행운이 기다리고 있습니다." />
   <meta property="og:image" content="images/01.webp" />
+  <meta name="theme-color" content="#1f2a4d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="여섯 가지 행운" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="images/icon-180.png" />
   <link rel="preload" as="image" href="images/01.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -63,6 +70,18 @@
       <p class="end-title">끝</p>
       <p class="end-msg">올해, 당신의 이상한 나라에는<br />여섯 가지 행운이 기다리고 있습니다.</p>
       <button class="btn-open small" id="restartBtn" type="button">처음부터 다시 보기</button>
+    </div>
+    <div class="tip" id="fullTip" role="dialog" aria-label="아이폰에서 전체 화면으로 보기" hidden>
+      <div class="tip-card">
+        <p class="tip-title">아이폰에서 전체 화면으로 보기</p>
+        <p>아이폰 Safari는 웹페이지 전체 화면을 지원하지 않아요.<br />대신 홈 화면에 추가하면 주소창 없이 앱처럼 열려요.</p>
+        <ol>
+          <li>Safari의 공유 버튼 <b>⬆︎</b> 누르기</li>
+          <li><b>홈 화면에 추가</b> 누르기</li>
+          <li>홈 화면의 아이콘으로 열기</li>
+        </ol>
+        <button class="btn-open small" id="fullTipClose" type="button">알겠어요</button>
+      </div>
     </div>
   </main>
 

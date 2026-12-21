@@ -187,7 +187,10 @@ document.addEventListener("keydown", (e) => {
     prev();
   } else if (e.key === "Home") goTo(0);
   else if (e.key === "End") goTo(PAGES.length - 1);
-  else if (e.key === "Escape") theEnd.hidden = true;
+  else if (e.key === "Escape") {
+    theEnd.hidden = true;
+    tip.hidden = true;
+  }
 });
 
 // 손가락으로 밀어서 넘기기
@@ -238,11 +241,27 @@ $("homeBtn").addEventListener("click", () => {
     history.replaceState(null, "", location.pathname + location.search);
   } catch (_) {}
 });
+// 전체 화면: 안드로이드·PC·아이패드는 브라우저 기능으로, 아이폰은 Safari가 막고 있어서
+// "홈 화면에 추가"로 앱처럼 열도록 안내해요.
+const root = document.documentElement;
+const canFull = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+const isStandalone =
+  window.matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches || navigator.standalone;
+const tip = $("fullTip");
 $("fullBtn").addEventListener("click", () => {
-  if (document.fullscreenElement) document.exitFullscreen();
-  else document.documentElement.requestFullscreen?.().catch(() => {});
+  if (!canFull) {
+    tip.hidden = false;
+    return;
+  }
+  if (document.fullscreenElement || document.webkitFullscreenElement) {
+    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  } else {
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    Promise.resolve(req.call(root)).catch(() => {});
+  }
 });
-if (!document.documentElement.requestFullscreen) $("fullBtn").hidden = true;
+if (!canFull && isStandalone) $("fullBtn").hidden = true;
+$("fullTipClose").addEventListener("click", () => (tip.hidden = true));
 
 // 주소 끝의 #3 처럼 페이지 번호로 바로 열기
 const fromHash = parseInt(location.hash.slice(1), 10);
