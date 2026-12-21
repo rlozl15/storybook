@@ -230,7 +230,34 @@ const Music = (() => {
     }
   });
 
+  // 열쇠 조각을 찾았을 때 나는 부드러운 "딩" 소리 (배경음악을 꺼 두어도 나요)
+  function chime() {
+    if (!ctx && !setup()) return;
+    if (ctx.state === "suspended") ctx.resume();
+    const t = ctx.currentTime + 0.02;
+    const out = ctx.createGain();
+    out.gain.value = 0.5;
+    out.connect(ctx.destination);
+    [74, 81].forEach((m, i) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      const lp = ctx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = 2000;
+      o.type = "sine";
+      o.frequency.value = hz(m);
+      const st = t + i * 0.09;
+      g.gain.setValueAtTime(0, st);
+      g.gain.linearRampToValueAtTime(0.22, st + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0008, st + 1.6);
+      o.connect(lp).connect(g).connect(out);
+      o.start(st);
+      o.stop(st + 1.7);
+    });
+  }
+
   return {
+    chime,
     // 사용자 동작(버튼 누르기) 안에서 불러야 해요.
     startIfWanted() {
       if (readPref()) start();

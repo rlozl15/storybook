@@ -91,7 +91,7 @@ function render() {
   const p = PAGES[current];
   bg(baseLeft, p.src);
   bg(baseRight, p.src);
-  book.setAttribute("aria-label", `${p.title}. ${p.text}`);
+  document.getElementById("bookImg").setAttribute("aria-label", `${p.title}. ${p.text}`);
   chapter.textContent = `${p.title}  ·  ${current + 1} / ${PAGES.length}`;
   progressBar.style.width = `${((current + 1) / PAGES.length) * 100}%`;
   prevBtn.disabled = current === 0;
@@ -105,6 +105,7 @@ function render() {
   });
   const active = thumbs.children[current];
   if (active) active.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  window.Keys?.onPage(current);
   try {
     history.replaceState(null, "", `#${current + 1}`);
   } catch (_) {}
@@ -125,6 +126,7 @@ function goTo(target) {
   }
 
   busy = true;
+  book.classList.add("flipping");
   flipper.className = "flipper " + (forward ? "fwd" : "bwd");
   if (forward) {
     // 바닥: 왼쪽=현재, 오른쪽=다음 / 넘어가는 장: 앞=현재 오른쪽, 뒤=다음 왼쪽
@@ -147,11 +149,13 @@ function goTo(target) {
     render();
     flipper.className = "flipper";
     busy = false;
+    book.classList.remove("flipping");
   }, FLIP_MS);
 }
 
 const next = () => {
   if (current === PAGES.length - 1) {
+    window.Keys?.onEnd();
     theEnd.hidden = false;
     return;
   }
@@ -162,12 +166,7 @@ const prev = () => goTo(current - 1);
 prevBtn.addEventListener("click", prev);
 nextBtn.addEventListener("click", next);
 
-// 책 그림의 왼쪽/오른쪽을 눌러도 넘어가요.
-book.addEventListener("click", (e) => {
-  const r = book.getBoundingClientRect();
-  if (e.clientX - r.left < r.width / 2) prev();
-  else next();
-});
+// 그림을 눌러서는 넘어가지 않아요(숨은그림찾기를 위해). 밀기, 화살표 버튼, 키보드로 넘겨요.
 
 document.addEventListener("keydown", (e) => {
   const t = e.target;
@@ -258,7 +257,18 @@ Music.onChange((on) => {
 });
 
 // 다른 파일(cards.js)에서 쓰는 화면 이동
-window.Story = { showCover, openBook, showReader: () => openBook() };
+// 원하는 장에서 책 열기 (카드 화면의 "동화책 보기"는 첫 장부터)
+function openBookAt(i) {
+  current = i;
+  openBook();
+}
+// 끝 화면 등에서 특정 장으로 이동
+function goToPage(i) {
+  theEnd.hidden = true;
+  if (i === current) render();
+  else goTo(i);
+}
+window.Story = { showCover, openBook, openBookAt, goToPage };
 // 전체 화면: 안드로이드·PC·아이패드는 브라우저 기능으로, 아이폰은 Safari가 막고 있어서
 // "홈 화면에 추가"로 앱처럼 열도록 안내해요.
 const root = document.documentElement;
