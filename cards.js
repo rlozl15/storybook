@@ -299,7 +299,6 @@
     Story.openBook();
   });
   $("cardsHome").addEventListener("click", Story.showCover);
-  $("openCards").addEventListener("click", openCards);
   $("endCards").addEventListener("click", openCards);
 
   // 주소가 #card 이면 바로 카드 뽑기로
