@@ -1,0 +1,549 @@
+:root {
+  --ink: #4a3426;
+  --cream: #fbf5e9;
+  --night: #1f2a4d;
+  --night-2: #2f3f6e;
+  --gold: #f3cf7a;
+  --flip: 900ms;
+  --book-w: min(94vw, calc((100dvh - 190px) * 1.43), 1280px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 233, 170, 0.25), transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(160, 180, 255, 0.25), transparent 55%),
+    linear-gradient(160deg, var(--night) 0%, var(--night-2) 100%);
+  background-attachment: fixed;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ---------- 반짝이 ---------- */
+.sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.sparkles span {
+  position: absolute;
+  color: var(--gold);
+  opacity: 0;
+  animation: twinkle 4s ease-in-out infinite;
+  text-shadow: 0 0 8px rgba(255, 220, 140, 0.8);
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.6); }
+  50% { opacity: 0.9; transform: scale(1); }
+}
+
+/* ---------- 표지 ---------- */
+.cover {
+  position: relative;
+  z-index: 1;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.cover.leaving {
+  opacity: 0;
+  transform: scale(1.04);
+}
+.cover-card {
+  position: relative;
+  width: min(560px, 100%);
+  padding: 48px 36px 36px;
+  text-align: center;
+  background:
+    linear-gradient(rgba(251, 245, 233, 0.9), rgba(251, 245, 233, 0.94)),
+    url("images/04.webp") center / cover;
+  border-radius: 10px 22px 22px 10px;
+  box-shadow:
+    inset 14px 0 0 #5b7bbd,
+    inset 18px 0 10px rgba(0, 0, 0, 0.15),
+    0 30px 60px rgba(0, 0, 0, 0.45);
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.cover-kicker {
+  margin: 0 0 12px;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: #b07a2a;
+}
+.cover-title {
+  margin: 0;
+  font-size: clamp(30px, 7vw, 46px);
+  line-height: 1.25;
+  font-weight: 800;
+  color: #5a3b25;
+}
+.cover-title span {
+  color: #3f5fa8;
+}
+.cover-sub {
+  margin: 18px 0 28px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.btn-open {
+  border: 0;
+  padding: 14px 34px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #5b7bbd, #3f5fa8);
+  box-shadow: 0 8px 20px rgba(63, 95, 168, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-open:hover,
+.btn-open:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(63, 95, 168, 0.5);
+  outline: none;
+}
+.btn-open.small {
+  padding: 10px 24px;
+  font-size: 15px;
+}
+.cover-hint {
+  margin: 20px 0 0;
+  font-size: 12.5px;
+  opacity: 0.7;
+}
+
+/* ---------- 읽기 화면 ---------- */
+.reader {
+  position: relative;
+  z-index: 1;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  animation: fadeIn 0.6s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px 4px;
+  color: #fff;
+}
+.chapter {
+  margin: 0;
+  flex: 1;
+  text-align: center;
+  font-size: clamp(13px, 2.4vw, 17px);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 18px;
+  flex: none;
+}
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 0 8px;
+}
+
+/* 책: 그림마다 책 부분만 잘라 같은 크기(1600×1120)로 맞췄어요 */
+.book {
+  position: relative;
+  width: var(--book-w);
+  aspect-ratio: 1600 / 1120;
+  perspective: 2600px;
+  cursor: pointer;
+  border-radius: 6px;
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.45));
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+}
+
+.half,
+.face {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+}
+.half.left {
+  left: 0;
+  background-position: left center;
+  border-radius: 6px 0 0 6px;
+}
+.half.right {
+  right: 0;
+  background-position: right center;
+  border-radius: 0 6px 6px 0;
+}
+
+/* 넘어가는 장 */
+.flipper {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+  display: none;
+  z-index: 3;
+}
+.flipper.fwd,
+.flipper.bwd {
+  display: block;
+}
+.flipper.fwd {
+  left: 50%;
+  transform-origin: left center;
+}
+.flipper.bwd {
+  left: 0;
+  transform-origin: right center;
+}
+.flipper.fwd.turning {
+  animation: turnFwd var(--flip) cubic-bezier(0.45, 0.05, 0.35, 1) forwards;
+}
+.flipper.bwd.turning {
+  animation: turnBwd var(--flip) cubic-bezier(0.45, 0.05, 0.35, 1) forwards;
+}
+@keyframes turnFwd {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-180deg); }
+}
+@keyframes turnBwd {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(180deg); }
+}
+
+.face {
+  left: 0;
+  width: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.turning .face::after {
+  animation: shade var(--flip) ease forwards;
+}
+@keyframes shade {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* 앞으로 넘길 때: 앞면=현재 그림의 오른쪽, 뒷면=다음 그림의 왼쪽 */
+.fwd .front {
+  background-position: right center;
+}
+.fwd .front::after {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.05) 60%);
+}
+.fwd .back {
+  background-position: left center;
+  transform: rotateY(180deg);
+}
+.fwd .back::after {
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.08) 60%);
+}
+
+/* 뒤로 넘길 때: 앞면=현재 그림의 왼쪽, 뒷면=이전 그림의 오른쪽 */
+.bwd .front {
+  background-position: left center;
+}
+.bwd .front::after {
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.05) 60%);
+}
+.bwd .back {
+  background-position: right center;
+  transform: rotateY(180deg);
+}
+.bwd .back::after {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.08) 60%);
+}
+
+/* 이전/다음 버튼 */
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
+  font-size: 34px;
+  line-height: 1;
+  padding-bottom: 4px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s;
+}
+.nav.prev {
+  left: max(10px, calc(50% - var(--book-w) / 2 - 66px));
+}
+.nav.next {
+  right: max(10px, calc(50% - var(--book-w) / 2 - 66px));
+}
+.nav:hover {
+  transform: translateY(-50%) scale(1.08);
+  background: #fff;
+}
+.nav:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+.nav.finish {
+  background: var(--gold);
+}
+
+/* 아래쪽: 진행 막대 + 썸네일 */
+.bottombar {
+  min-width: 0;
+  padding: 8px 12px 14px;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
+.progress {
+  width: min(var(--book-w), 100%);
+  height: 4px;
+  margin: 0 auto 10px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #9fb5ff, var(--gold));
+  transition: width 0.5s ease;
+}
+.thumbs {
+  list-style: none;
+  margin: 0 auto;
+  padding: 2px;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.thumbs::-webkit-scrollbar {
+  display: none;
+}
+.thumb {
+  display: block;
+  width: 72px;
+  height: 54px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.55;
+  transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
+}
+.thumb:hover {
+  opacity: 0.85;
+}
+.thumb.active {
+  opacity: 1;
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+/* 마지막 장 */
+.the-end {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  color: #fff;
+  background: rgba(20, 26, 50, 0.78);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.6s ease;
+}
+.end-title {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--gold);
+  text-shadow: 0 0 24px rgba(243, 207, 122, 0.6);
+}
+.end-msg {
+  margin: 12px 0 28px;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* 세로 휴대폰: 책을 화면 너비에 맞추고 버튼은 아래로 */
+@media (max-width: 700px) {
+  /* 책·버튼·썸네일을 한 덩어리로 모아 가운데에 두고, 제목 줄만 위에 고정해요 */
+  .reader {
+    grid-template-rows: auto auto;
+    align-content: center;
+    padding-top: 60px;
+  }
+  .topbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+  :root {
+    --book-w: min(100vw - 16px, calc((100dvh - 250px) * 1.43));
+  }
+  .stage {
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 8px;
+  }
+  .nav {
+    position: static;
+    transform: none;
+    width: 46px;
+    height: 46px;
+    font-size: 30px;
+  }
+  .nav:hover {
+    transform: scale(1.05);
+  }
+  .nav:disabled {
+    opacity: 0.25;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    align-content: center;
+    justify-items: center;
+  }
+  .book {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    align-self: center;
+  }
+  .nav.prev {
+    grid-row: 2;
+    grid-column: 1;
+    justify-self: end;
+    margin-right: 20px;
+  }
+  .nav.next {
+    grid-row: 2;
+    grid-column: 2;
+    justify-self: start;
+    margin-left: 20px;
+  }
+  .thumb {
+    width: 52px;
+    height: 39px;
+  }
+  .thumbs {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-card,
+  .sparkles span {
+    animation: none;
+  }
+  .sparkles span {
+    opacity: 0.6;
+  }
+}
+
+/* 가로로 눕힌 휴대폰: 썸네일을 숨기고 책을 최대한 크게 */
+@media (max-height: 500px) and (min-width: 701px) {
+  :root {
+    --book-w: min(100vw - 150px, calc((100dvh - 70px) * 1.43));
+  }
+  .topbar {
+    padding: 6px 12px 2px;
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+  .thumbs {
+    display: none;
+  }
+  .bottombar {
+    padding: 6px 12px 8px;
+  }
+  .progress {
+    margin-bottom: 0;
+  }
+  .nav {
+    width: 44px;
+    height: 44px;
+    font-size: 28px;
+  }
+  .nav.prev {
+    left: max(8px, calc(50% - var(--book-w) / 2 - 56px));
+  }
+  .nav.next {
+    right: max(8px, calc(50% - var(--book-w) / 2 - 56px));
+  }
+}
