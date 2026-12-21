@@ -268,7 +268,18 @@ function goToPage(i) {
   if (i === current) render();
   else goTo(i);
 }
-window.Story = { showCover, openBook, openBookAt, goToPage };
+// 카드 화면에서 "끝" 화면으로 돌아가기
+function showEnd() {
+  $("cards").hidden = true;
+  cover.hidden = true;
+  cover.classList.remove("leaving");
+  reader.hidden = false;
+  current = PAGES.length - 1;
+  render();
+  window.Keys?.onEnd();
+  theEnd.hidden = false;
+}
+window.Story = { showCover, openBook, openBookAt, goToPage, showEnd };
 // 전체 화면: 안드로이드·PC·아이패드는 브라우저 기능으로, 아이폰은 Safari가 막고 있어서
 // "홈 화면에 추가"로 앱처럼 열도록 안내해요.
 const root = document.documentElement;

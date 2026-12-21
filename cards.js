@@ -351,6 +351,7 @@
     cards.hidden = true;
     Story.openBookAt(0);
   });
+  $("cardsToEnd").addEventListener("click", Story.showEnd);
   $("cardsHome").addEventListener("click", Story.showCover);
   $("endCards").addEventListener("click", openCards);
 
