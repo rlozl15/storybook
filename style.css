@@ -5,7 +5,7 @@
   --night-2: #2f3f6e;
   --gold: #f3cf7a;
   --flip: 900ms;
-  --book-w: min(94vw, calc((100dvh - 190px) * 1.43), 1280px);
+  --book-w: min(94vw, calc((100dvh - 190px) * 1.333), 1280px);
 }
 
 * {
@@ -201,11 +201,11 @@ button {
   padding: 0 8px;
 }
 
-/* 책: 그림마다 책 부분만 잘라 같은 크기(1600×1120)로 맞췄어요 */
+/* 책: 그림마다 책 부분만 잘라 같은 크기(1440×1080, 4:3)로 맞췄어요 */
 .book {
   position: relative;
   width: var(--book-w);
-  aspect-ratio: 1600 / 1120;
+  aspect-ratio: 4 / 3;
   perspective: 2600px;
   border-radius: 6px;
   filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.45));
@@ -454,7 +454,7 @@ button {
     right: 0;
   }
   :root {
-    --book-w: min(100vw - 16px, calc((100dvh - 250px) * 1.43));
+    --book-w: min(100vw - 16px, calc((100dvh - 250px) * 1.333));
   }
   .stage {
     flex-direction: column;
@@ -520,7 +520,7 @@ button {
 /* 가로로 눕힌 휴대폰: 썸네일을 숨기고 책을 최대한 크게 */
 @media (max-height: 500px) and (orientation: landscape) {
   :root {
-    --book-w: min(100vw - 150px, calc((100dvh - 70px) * 1.43));
+    --book-w: min(100vw - 150px, calc((100dvh - 70px) * 1.333));
   }
   .topbar {
     padding: 6px 12px 2px;
@@ -839,6 +839,53 @@ button {
 .luck-art {
   aspect-ratio: 1 / 0.9;
   overflow: hidden;
+}
+.luck-art {
+  position: relative;
+}
+.twinkle-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.twinkle-layer i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: #fffbe6;
+  box-shadow: 0 0 6px 3px rgba(255, 226, 140, 0.9), 0 0 14px 6px rgba(255, 210, 110, 0.45);
+  animation: fairyLight 2.4s ease-in-out infinite;
+}
+.twinkle-layer i.star {
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.twinkle-layer i.star::before {
+  content: "✦";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff6cf;
+  font-size: 14px;
+  font-style: normal;
+  text-shadow: 0 0 6px rgba(255, 215, 110, 1);
+}
+@keyframes fairyLight {
+  0%, 100% { opacity: 0.15; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .twinkle-layer i {
+    animation: none;
+    opacity: 0.8;
+  }
 }
 .luck-art img {
   width: 100%;
