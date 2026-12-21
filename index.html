@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut" />
+  <title>이상한 나라의 여섯 가지 행운</title>
+  <meta name="description" content="앨리스가 여섯 개의 작은 문을 지나며 찾은 새해의 행운 이야기" />
+  <meta property="og:title" content="이상한 나라의 여섯 가지 행운" />
+  <meta property="og:description" content="올해, 당신의 이상한 나라에는 여섯 가지 행운이 기다리고 있습니다." />
+  <meta property="og:image" content="images/01.webp" />
+  <link rel="preload" as="image" href="images/01.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true"></div>
+
+  <!-- 표지 -->
+  <section class="cover" id="cover">
+    <div class="cover-card">
+      <p class="cover-kicker">✦ 새해를 여는 동화 ✦</p>
+      <h1 class="cover-title">이상한 나라의<br /><span>여섯 가지 행운</span></h1>
+      <p class="cover-sub">하얀 토끼를 따라 굴속으로 뛰어든 앨리스는<br />여섯 개의 작은 문과 마주했어요.</p>
+      <button class="btn-open" id="openBook" type="button">
+        <span>책 펼치기</span>
+      </button>
+      <p class="cover-hint">← → 키, 화면 넘기기, 또는 좌우를 눌러 페이지를 넘겨요</p>
+    </div>
+  </section>
+
+  <!-- 책 -->
+  <main class="reader" id="reader" hidden>
+    <header class="topbar">
+      <button class="icon-btn" id="homeBtn" type="button" aria-label="표지로">⌂</button>
+      <p class="chapter" id="chapter" aria-live="polite"></p>
+      <button class="icon-btn" id="fullBtn" type="button" aria-label="전체 화면">⛶</button>
+    </header>
+
+    <div class="stage" id="stage">
+      <button class="nav prev" id="prevBtn" type="button" aria-label="이전 페이지">‹</button>
+
+      <div class="book" id="book" role="img">
+        <div class="half left" id="baseLeft"></div>
+        <div class="half right" id="baseRight"></div>
+        <div class="flipper" id="flipper" aria-hidden="true">
+          <div class="face front"></div>
+          <div class="face back"></div>
+        </div>
+      </div>
+
+      <button class="nav next" id="nextBtn" type="button" aria-label="다음 페이지">›</button>
+    </div>
+
+    <footer class="bottombar">
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+      <ol class="thumbs" id="thumbs"></ol>
+    </footer>
+
+    <div class="the-end" id="theEnd" hidden>
+      <p class="end-title">끝</p>
+      <p class="end-msg">올해, 당신의 이상한 나라에는<br />여섯 가지 행운이 기다리고 있습니다.</p>
+      <button class="btn-open small" id="restartBtn" type="button">처음부터 다시 보기</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
