@@ -262,7 +262,18 @@ Music.onChange((on) => {
 });
 
 // 다른 파일(cards.js)에서 쓰는 화면 이동
-window.Story = { showCover, openBook, showReader: () => openBook() };
+// 원하는 장에서 책 열기 (카드 화면의 "동화책 보기"는 첫 장부터)
+function openBookAt(i) {
+  current = i;
+  openBook();
+}
+// 끝 화면 등에서 특정 장으로 이동
+function goToPage(i) {
+  theEnd.hidden = true;
+  if (i === current) render();
+  else goTo(i);
+}
+window.Story = { showCover, openBook, openBookAt, goToPage };
 // 전체 화면: 안드로이드·PC·아이패드는 브라우저 기능으로, 아이폰은 Safari가 막고 있어서
 // "홈 화면에 추가"로 앱처럼 열도록 안내해요.
 const root = document.documentElement;

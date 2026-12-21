@@ -309,7 +309,7 @@
   window.Cards = { openGolden };
   $("cardsToBook").addEventListener("click", () => {
     cards.hidden = true;
-    Story.openBook();
+    Story.openBookAt(0);
   });
   $("cardsHome").addEventListener("click", Story.showCover);
   $("endCards").addEventListener("click", openCards);
