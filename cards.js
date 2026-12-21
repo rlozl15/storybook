@@ -166,7 +166,7 @@
   async function drawCard() {
     const l = chosen;
     const W = 1080;
-    const H = 1360;
+    const H = 1400;
     const c = document.createElement("canvas");
     c.width = W;
     c.height = H;
