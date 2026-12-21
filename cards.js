@@ -112,9 +112,9 @@
 
   // 황금 카드 속 등불 안 꼬마전구가 반짝이게 해요(그림 600×800 기준 위치).
   const TWINKLES = [
-    [348, 214, 0], [392, 206, 0.7], [428, 232, 1.4], [366, 262, 0.4], [410, 286, 1.1],
-    [344, 318, 1.8], [384, 336, 0.2], [430, 350, 0.9], [360, 366, 1.5], [418, 380, 2.1],
-    [312, 140, 0.5], [470, 176, 1.3], [300, 300, 2.0], [478, 330, 0.8],
+    [340, 246, 0], [380, 240, 0.7], [412, 262, 1.4], [352, 290, 0.4], [398, 312, 1.1],
+    [336, 338, 1.8], [372, 352, 0.2], [414, 366, 0.9], [350, 380, 1.5], [400, 388, 2.1],
+    [290, 170, 0.5], [462, 200, 1.3], [272, 330, 2.0], [478, 360, 0.8],
   ];
   const art = document.querySelector(".luck-art");
   const twinkleLayer = document.createElement("div");
@@ -152,7 +152,7 @@
   function showResult() {
     const l = chosen;
     $("luckImg").src = l.img;
-    $("luckImg").alt = l.golden ? "트리가 든 등불이 반짝이는 앞의 앨리스" : `${l.name}에 선 앨리스`;
+    $("luckImg").alt = l.golden ? "트리가 든 등불이 반짝이는 앞의 하치와레" : `${l.name}에 선 하치와레`;
     $("luckDoor").textContent = `${l.door} · ${l.name}`;
     $("luckQuote").textContent = l.quote;
     $("luckCard").style.setProperty("--accent", l.color);

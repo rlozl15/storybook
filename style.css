@@ -5,7 +5,7 @@
   --night-2: #2f3f6e;
   --gold: #f3cf7a;
   --flip: 900ms;
-  --book-w: min(94vw, calc((100dvh - 190px) * 1.43), 1280px);
+  --book-w: min(94vw, calc((100dvh - 190px) * 1.333), 1280px);
 }
 
 * {
@@ -201,11 +201,11 @@ button {
   padding: 0 8px;
 }
 
-/* 책: 그림마다 책 부분만 잘라 같은 크기(1600×1120)로 맞췄어요 */
+/* 책: 그림마다 책 부분만 잘라 같은 크기(1440×1080, 4:3)로 맞췄어요 */
 .book {
   position: relative;
   width: var(--book-w);
-  aspect-ratio: 1600 / 1120;
+  aspect-ratio: 4 / 3;
   perspective: 2600px;
   border-radius: 6px;
   filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.45));
@@ -454,7 +454,7 @@ button {
     right: 0;
   }
   :root {
-    --book-w: min(100vw - 16px, calc((100dvh - 250px) * 1.43));
+    --book-w: min(100vw - 16px, calc((100dvh - 250px) * 1.333));
   }
   .stage {
     flex-direction: column;
@@ -520,7 +520,7 @@ button {
 /* 가로로 눕힌 휴대폰: 썸네일을 숨기고 책을 최대한 크게 */
 @media (max-height: 500px) and (orientation: landscape) {
   :root {
-    --book-w: min(100vw - 150px, calc((100dvh - 70px) * 1.43));
+    --book-w: min(100vw - 150px, calc((100dvh - 70px) * 1.333));
   }
   .topbar {
     padding: 6px 12px 2px;
