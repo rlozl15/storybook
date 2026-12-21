@@ -5,48 +5,48 @@
     {
       door: "첫 번째 문",
       name: "긍정의 정원",
-      quote: "어디서든 빛을 찾아내는 당신,\n올해는 좋은 일만 줄줄이 찾아올 거예요.",
-      keyword: "긍정",
+      luck: "긍정운",
+      quote: "어디서든 빛을 찾아내는 당신,\n올해는 좋은 일만 줄줄이 찾아올 거예요 ☀️",
       img: "images/cards/1.webp",
       color: "#5f8f4e",
     },
     {
       door: "두 번째 문",
       name: "의젓한 숲",
-      quote: "누구보다 든든한 당신,\n무엇을 시작하든 술술 풀릴 거예요.",
-      keyword: "용기",
+      luck: "의젓운",
+      quote: "누구보다 든든한 당신,\n무엇을 시작하든 술술 풀릴 거예요 💪",
       img: "images/cards/2.webp",
       color: "#6b7f3a",
     },
     {
       door: "세 번째 문",
       name: "인기의 광장",
-      quote: "함께하면 모두가 웃게 되는 당신,\n좋은 사람들이 곁에 가득 모여들 거예요.",
-      keyword: "인연",
+      luck: "인기운",
+      quote: "함께하면 모두가 웃게 되는 당신,\n좋은 사람들이 곁에 가득 모여들 거예요 💫",
       img: "images/cards/3.webp",
       color: "#c0603f",
     },
     {
       door: "네 번째 문",
       name: "다정한 호수",
-      quote: "늘 남을 먼저 챙기는 당신,\n베푼 다정함이 두 배로 돌아올 거예요.",
-      keyword: "다정",
+      luck: "다정운",
+      quote: "늘 남을 먼저 챙기는 당신,\n베푼 다정함이 두 배로 돌아올 거예요 🎁",
       img: "images/cards/4.webp",
       color: "#a2658f",
     },
     {
       door: "다섯 번째 문",
       name: "호기심의 별빛 언덕",
-      quote: "반짝이는 호기심을 가진 당신,\n새로 시작하는 일마다 설렘이 따라올 거예요.",
-      keyword: "설렘",
+      luck: "호기심운",
+      quote: "반짝이는 호기심을 가진 당신,\n새로 시작하는 일마다 설렘이 따라올 거예요 ✨",
       img: "images/cards/5.webp",
       color: "#33467e",
     },
     {
       door: "여섯 번째 문",
       name: "행복의 성",
-      quote: "무엇이든 멋지게 해내는 당신,\n한 해 내내 행복이 넘쳐날 거예요.",
-      keyword: "행복",
+      luck: "행복운",
+      quote: "무엇이든 멋지게 해내는 당신,\n한 해 내내 행복이 넘쳐날 거예요 🍀",
       img: "images/cards/6.webp",
       color: "#b58a2c",
     },
@@ -104,10 +104,9 @@
     const l = chosen;
     $("luckImg").src = l.img;
     $("luckImg").alt = `${l.name}에 선 앨리스`;
-    $("luckDoor").textContent = l.door;
-    $("luckName").textContent = l.name;
+    $("luckDoor").textContent = `${l.door} · ${l.name}`;
+    $("luckName").textContent = `💙 ${l.luck}`;
     $("luckQuote").textContent = l.quote;
-    $("luckKeyword").textContent = `올해의 행운 · ${l.keyword}`;
     $("luckCard").style.setProperty("--accent", l.color);
     status.textContent = "";
     pick.hidden = true;
@@ -167,7 +166,7 @@
   async function drawCard() {
     const l = chosen;
     const W = 1080;
-    const H = 1500;
+    const H = 1400;
     const c = document.createElement("canvas");
     c.width = W;
     c.height = H;
@@ -219,28 +218,18 @@
     let y = iy + ih + 84;
     ctx.fillStyle = "#b07a2a";
     ctx.font = `34px ${font}`;
-    ctx.fillText(`✦ ${l.door} ✦`, W / 2, y);
+    ctx.fillText(`✦ ${l.door} · ${l.name} ✦`, W / 2, y);
     y += 82;
     ctx.fillStyle = l.color;
     ctx.font = `bold 66px ${font}`;
-    ctx.fillText(l.name, W / 2, y);
+    ctx.fillText(`💙 ${l.luck}`, W / 2, y);
     y += 78;
     ctx.fillStyle = "#4a3426";
     ctx.font = `38px ${font}`;
-    for (const line of wrap(ctx, `“${l.quote}”`, iw - 40)) {
+    for (const line of wrap(ctx, l.quote, iw - 40)) {
       ctx.fillText(line, W / 2, y);
       y += 58;
     }
-    // 올해의 행운 꼬리표
-    y += 30;
-    ctx.font = `30px ${font}`;
-    const tag = `올해의 행운 · ${l.keyword}`;
-    const tw = ctx.measureText(tag).width + 56;
-    roundRect(ctx, (W - tw) / 2, y - 42, tw, 60, 30);
-    ctx.fillStyle = l.color;
-    ctx.fill();
-    ctx.fillStyle = "#fff";
-    ctx.fillText(tag, W / 2, y - 2);
     ctx.fillStyle = "rgba(74,52,38,0.6)";
     ctx.font = `28px ${font}`;
     ctx.fillText("이상한 나라의 여섯 가지 행운", W / 2, H - m - 46);
@@ -248,7 +237,7 @@
     return new Promise((res) => c.toBlob(res, "image/png"));
   }
 
-  const fileName = () => `행운카드-${chosen.name.replace(/\s+/g, "")}.png`;
+  const fileName = () => `행운카드-${chosen.luck}.png`;
 
   $("saveCard").addEventListener("click", async () => {
     status.textContent = "카드를 그리는 중이에요…";
@@ -269,7 +258,7 @@
   });
 
   $("shareCard").addEventListener("click", async () => {
-    const text = `나의 올해 행운 카드는 “${chosen.name}”!\n${chosen.quote.replace("\n", " ")}`;
+    const text = `나의 올해 행운 카드는 💙 ${chosen.luck}!\n${chosen.quote.replace("\n", " ")}`;
     const link = location.href.split("#")[0] + "#card";
     try {
       const blob = await drawCard();
