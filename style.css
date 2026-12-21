@@ -5,7 +5,7 @@
   --night-2: #2f3f6e;
   --gold: #f3cf7a;
   --flip: 900ms;
-  --book-w: min(94vw, calc((100dvh - 190px) * 4 / 3), 1280px);
+  --book-w: min(94vw, calc((100dvh - 190px) * 1.41), 1280px);
 }
 
 * {
@@ -196,11 +196,11 @@ button {
   padding: 0 8px;
 }
 
-/* 책: 원본 그림이 4:3 펼침면이라 비율을 그대로 유지해요 */
+/* 책: 그림마다 책 부분만 잘라 같은 크기(1600×1135)로 맞췄어요 */
 .book {
   position: relative;
   width: var(--book-w);
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1600 / 1135;
   perspective: 2600px;
   cursor: pointer;
   border-radius: 6px;
@@ -438,7 +438,7 @@ button {
 /* 세로 휴대폰: 책을 화면 너비에 맞추고 버튼은 아래로 */
 @media (max-width: 700px) {
   :root {
-    --book-w: min(100vw - 16px, calc((100dvh - 250px) * 4 / 3));
+    --book-w: min(100vw - 16px, calc((100dvh - 250px) * 1.41));
   }
   .stage {
     flex-direction: column;
