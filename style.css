@@ -207,7 +207,6 @@ button {
   width: var(--book-w);
   aspect-ratio: 1600 / 1120;
   perspective: 2600px;
-  cursor: pointer;
   border-radius: 6px;
   filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.45));
   user-select: none;
@@ -956,6 +955,13 @@ button {
   .door-leaf {
     transition: none;
   }
+}
+
+/* 스크린 리더용 그림 설명(숨은 그림 버튼과 따로 두어 버튼도 읽히게) */
+.book-img {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
 /* ---------- 숨은 열쇠 조각 ---------- */

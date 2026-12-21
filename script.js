@@ -91,7 +91,7 @@ function render() {
   const p = PAGES[current];
   bg(baseLeft, p.src);
   bg(baseRight, p.src);
-  book.setAttribute("aria-label", `${p.title}. ${p.text}`);
+  document.getElementById("bookImg").setAttribute("aria-label", `${p.title}. ${p.text}`);
   chapter.textContent = `${p.title}  ·  ${current + 1} / ${PAGES.length}`;
   progressBar.style.width = `${((current + 1) / PAGES.length) * 100}%`;
   prevBtn.disabled = current === 0;
@@ -166,12 +166,7 @@ const prev = () => goTo(current - 1);
 prevBtn.addEventListener("click", prev);
 nextBtn.addEventListener("click", next);
 
-// 책 그림의 왼쪽/오른쪽을 눌러도 넘어가요.
-book.addEventListener("click", (e) => {
-  const r = book.getBoundingClientRect();
-  if (e.clientX - r.left < r.width / 2) prev();
-  else next();
-});
+// 그림을 눌러서는 넘어가지 않아요(숨은그림찾기를 위해). 밀기, 화살표 버튼, 키보드로 넘겨요.
 
 document.addEventListener("keydown", (e) => {
   const t = e.target;
