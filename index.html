@@ -35,7 +35,7 @@
       <button class="btn-open" id="openBook" type="button">
         <span>책 펼치기</span>
       </button>
-      <p class="cover-hint">← → 키, 화면 넘기기, 또는 좌우를 눌러 페이지를 넘겨요</p>
+      <p class="cover-hint">화면을 옆으로 밀거나 좌우를 눌러 페이지를 넘겨요.</p>
     </div>
   </section>
 
@@ -48,6 +48,7 @@
       </div>
       <p class="chapter" id="chapter" aria-live="polite"></p>
       <div class="btn-group end">
+        <span class="key-count" id="keyCount" hidden aria-live="polite"></span>
         <button class="icon-btn" id="fullBtn" type="button" aria-label="전체 화면">⛶</button>
       </div>
     </header>
@@ -58,6 +59,7 @@
       <div class="book" id="book" role="img">
         <div class="half left" id="baseLeft"></div>
         <div class="half right" id="baseRight"></div>
+        <div class="key-layer" id="keyLayer"></div>
         <div class="flipper" id="flipper" aria-hidden="true">
           <div class="face front"></div>
           <div class="face back"></div>
@@ -74,18 +76,20 @@
 
     <div class="the-end" id="theEnd" hidden>
       <p class="end-title">끝</p>
+      <div class="end-keys" id="endKeys" hidden></div>
       <p class="end-msg">올해, 당신의 이상한 나라에는<br />여섯 가지 행운이 기다리고 있습니다.</p>
       <div class="end-actions">
         <button class="btn-open small" id="endCards" type="button">✦ 나만의 행운 카드 뽑기</button>
         <button class="btn-ghost light" id="restartBtn" type="button">처음부터 다시 보기</button>
       </div>
     </div>
+    <p class="key-toast" id="keyToast" role="status" hidden></p>
     <div class="tip" id="fullTip" role="dialog" aria-label="아이폰에서 전체 화면으로 보기" hidden>
       <div class="tip-card">
         <p class="tip-title">아이폰에서 전체 화면으로 보기</p>
-        <p>아이폰 Safari는 웹페이지 전체 화면을 지원하지 않아요.<br />대신 홈 화면에 추가하면 주소창 없이 앱처럼 열려요.</p>
+        <p>아이폰 Safari는 웹 페이지 전체 화면을 지원하지 않아요.<br />대신 홈 화면에 추가하면 주소창 없이 앱처럼 열려요.</p>
         <ol>
-          <li>Safari의 공유 버튼 <b>⬆︎</b> 누르기</li>
+          <li>Safari의 공유 버튼(<b>⬆︎</b>) 누르기</li>
           <li><b>홈 화면에 추가</b> 누르기</li>
           <li>홈 화면의 아이콘으로 열기</li>
         </ol>
@@ -134,5 +138,6 @@
   <script src="music.js"></script>
   <script src="script.js"></script>
   <script src="cards.js"></script>
+  <script src="keys.js"></script>
 </body>
 </html>

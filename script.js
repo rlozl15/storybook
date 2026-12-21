@@ -105,6 +105,7 @@ function render() {
   });
   const active = thumbs.children[current];
   if (active) active.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  window.Keys?.onPage(current);
   try {
     history.replaceState(null, "", `#${current + 1}`);
   } catch (_) {}
@@ -125,6 +126,7 @@ function goTo(target) {
   }
 
   busy = true;
+  book.classList.add("flipping");
   flipper.className = "flipper " + (forward ? "fwd" : "bwd");
   if (forward) {
     // 바닥: 왼쪽=현재, 오른쪽=다음 / 넘어가는 장: 앞=현재 오른쪽, 뒤=다음 왼쪽
@@ -147,11 +149,13 @@ function goTo(target) {
     render();
     flipper.className = "flipper";
     busy = false;
+    book.classList.remove("flipping");
   }, FLIP_MS);
 }
 
 const next = () => {
   if (current === PAGES.length - 1) {
+    window.Keys?.onEnd();
     theEnd.hidden = false;
     return;
   }

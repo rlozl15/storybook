@@ -51,6 +51,16 @@
       color: "#b58a2c",
     },
   ];
+  // 숨은 열쇠 조각 여섯 개를 모두 모으면 열리는 특별 카드
+  const GOLDEN = {
+    door: "황금 열쇠",
+    name: "여섯 가지 행운",
+    luck: "황금 행운",
+    quote: "긍정, 의젓함, 인기, 다정함, 호기심, 행복.\n여섯 가지 행운이 모두 당신 곁에 있어요 🗝️",
+    img: "images/cards/6.webp",
+    color: "#c9971c",
+    golden: true,
+  };
   // 문 색은 장식일 뿐, 어떤 행운과도 이어져 있지 않아요.
   const DOOR_TINTS = ["#9a6a3f", "#7f9a5a", "#b9705a", "#8a74a8", "#4f6fa8", "#c49a3e"];
 
@@ -103,11 +113,13 @@
   function showResult() {
     const l = chosen;
     $("luckImg").src = l.img;
-    $("luckImg").alt = `${l.name}에 선 앨리스`;
+    $("luckImg").alt = l.golden ? "황금 열쇠 앞의 앨리스" : `${l.name}에 선 앨리스`;
     $("luckDoor").textContent = `${l.door} · ${l.name}`;
-    $("luckName").textContent = `💙 ${l.luck}`;
     $("luckQuote").textContent = l.quote;
     $("luckCard").style.setProperty("--accent", l.color);
+    $("luckCard").classList.toggle("golden", !!l.golden);
+    $("luckName").textContent = l.golden ? `✨ ${l.luck}` : `💙 ${l.luck}`;
+    $("againCard").hidden = !!l.golden;
     status.textContent = "";
     pick.hidden = true;
     result.hidden = false;
@@ -117,6 +129,7 @@
 
   function reset() {
     chosen = null;
+    $("againCard").hidden = false;
     opening = false;
     doorsEl.classList.remove("choosing");
     result.hidden = true;
@@ -222,7 +235,7 @@
     y += 82;
     ctx.fillStyle = l.color;
     ctx.font = `bold 66px ${font}`;
-    ctx.fillText(`💙 ${l.luck}`, W / 2, y);
+    ctx.fillText(`${l.golden ? "✨" : "💙"} ${l.luck}`, W / 2, y);
     y += 78;
     ctx.fillStyle = "#4a3426";
     ctx.font = `38px ${font}`;
@@ -258,7 +271,7 @@
   });
 
   $("shareCard").addEventListener("click", async () => {
-    const text = `나의 올해 행운 카드는 💙 ${chosen.luck}!\n${chosen.quote.replace("\n", " ")}`;
+    const text = `나의 올해 행운 카드는 ${chosen.golden ? "✨" : "💙"} ${chosen.luck}!\n${chosen.quote.replace("\n", " ")}`;
     const link = location.href.split("#")[0] + "#card";
     try {
       const blob = await drawCard();
@@ -283,6 +296,17 @@
   });
 
   $("againCard").addEventListener("click", reset);
+
+  function openGolden() {
+    Music.startIfWanted();
+    $("cover").hidden = true;
+    $("reader").hidden = true;
+    $("theEnd").hidden = true;
+    cards.hidden = false;
+    chosen = GOLDEN;
+    showResult();
+  }
+  window.Cards = { openGolden };
   $("cardsToBook").addEventListener("click", () => {
     cards.hidden = true;
     Story.openBook();
