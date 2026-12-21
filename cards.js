@@ -57,7 +57,7 @@
     name: "여섯 가지 행운",
     luck: "황금 행운",
     quote: "긍정, 의젓함, 인기, 다정함, 호기심, 행복.\n여섯 가지 행운이 모두 당신 곁에 있어요 🗝️",
-    img: "images/cards/6.webp",
+    img: "images/cards/golden.webp",
     color: "#c9971c",
     golden: true,
   };
@@ -110,16 +110,56 @@
     setTimeout(showResult, wait);
   }
 
+  // 황금 카드 속 등불 안 꼬마전구가 반짝이게 해요(그림 600×800 기준 위치).
+  const TWINKLES = [
+    [348, 214, 0], [392, 206, 0.7], [428, 232, 1.4], [366, 262, 0.4], [410, 286, 1.1],
+    [344, 318, 1.8], [384, 336, 0.2], [430, 350, 0.9], [360, 366, 1.5], [418, 380, 2.1],
+    [312, 140, 0.5], [470, 176, 1.3], [300, 300, 2.0], [478, 330, 0.8],
+  ];
+  const art = document.querySelector(".luck-art");
+  const twinkleLayer = document.createElement("div");
+  twinkleLayer.className = "twinkle-layer";
+  twinkleLayer.setAttribute("aria-hidden", "true");
+  art.appendChild(twinkleLayer);
+
+  function placeTwinkles() {
+    if (twinkleLayer.hidden) return;
+    // object-fit: cover; object-position: 50% 35% 를 그대로 따라가요.
+    const bw = art.clientWidth;
+    const bh = art.clientHeight;
+    const s = Math.max(bw / 600, bh / 800);
+    const ox = (bw - 600 * s) * 0.5;
+    const oy = (bh - 800 * s) * 0.35;
+    twinkleLayer.querySelectorAll("i").forEach((el) => {
+      el.style.left = `${ox + el.dataset.x * s}px`;
+      el.style.top = `${oy + el.dataset.y * s}px`;
+    });
+  }
+
+  function setTwinkles(on) {
+    twinkleLayer.hidden = !on;
+    if (!on) return;
+    if (!twinkleLayer.childElementCount) {
+      twinkleLayer.innerHTML = TWINKLES.map(
+        ([x, y, d], i) =>
+          `<i class="${i >= 10 ? "star" : ""}" data-x="${x}" data-y="${y}" style="animation-delay:${d}s"></i>`
+      ).join("");
+    }
+    requestAnimationFrame(placeTwinkles);
+  }
+  window.addEventListener("resize", () => requestAnimationFrame(placeTwinkles));
+
   function showResult() {
     const l = chosen;
     $("luckImg").src = l.img;
-    $("luckImg").alt = l.golden ? "황금 열쇠 앞의 앨리스" : `${l.name}에 선 앨리스`;
+    $("luckImg").alt = l.golden ? "트리가 든 등불이 반짝이는 앞의 앨리스" : `${l.name}에 선 앨리스`;
     $("luckDoor").textContent = `${l.door} · ${l.name}`;
     $("luckQuote").textContent = l.quote;
     $("luckCard").style.setProperty("--accent", l.color);
     $("luckCard").classList.toggle("golden", !!l.golden);
     $("luckName").textContent = l.golden ? `✨ ${l.luck}` : `💙 ${l.luck}`;
     $("againCard").hidden = !!l.golden;
+    setTwinkles(!!l.golden);
     status.textContent = "";
     pick.hidden = true;
     result.hidden = false;
